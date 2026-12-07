@@ -18,8 +18,8 @@
   function open(){
     if(busy)return; busy=true;
     env.classList.add('open'); hint.classList.add('gone');
-    setTimeout(function(){es.classList.add('leave')},2300);
-    setTimeout(function(){cs.classList.add('on');cs.scrollTop=0;petals();busy=false},2900);
+    setTimeout(function(){es.classList.add('leave')},2500);
+    setTimeout(function(){cs.classList.add('on');cs.scrollTop=0;petals();busy=false},2650);
   }
   seal.addEventListener('click',open);
 

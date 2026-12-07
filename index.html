@@ -14,6 +14,18 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <filter id="wf" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
+    <radialGradient id="wg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e0a3"/><stop offset=".5" stop-color="#d8b068"/><stop offset="1" stop-color="#94692a"/></radialGradient>
+    <radialGradient id="wg2" cx="65%" cy="70%" r="80%"><stop offset="0" stop-color="#e9c983"/><stop offset=".6" stop-color="#c79c52"/><stop offset="1" stop-color="#a47a36"/></radialGradient>
+    <symbol id="wax" viewBox="0 0 100 100" overflow="visible">
+      <g filter="url(#wf)"><path d="M50 3C62 3 66 10 77 13 88 17 96 27 95 40 94 52 99 58 93 71 88 83 78 88 67 92 57 96 47 99 36 94 24 89 14 82 9 68 5 58 3 46 8 34 12 23 20 14 31 10 38 7 41 3 50 3Z" fill="url(#wg)"/></g>
+      <circle cx="50" cy="50" r="33" fill="url(#wg2)"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="translate(-1.2,-1.2)"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#6b4c18" stroke-opacity=".6" stroke-width="2" transform="translate(.8,.8)"/>
+      <text x="50.8" y="63" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#fff" fill-opacity=".55">S&amp;S</text>
+      <text x="50" y="62" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#7d1022">S&amp;S</text>
+      <ellipse cx="33" cy="22" rx="15" ry="5.5" fill="#fff" opacity=".4" transform="rotate(-28 33 22)"/>
+    </symbol>
     <filter id="ink" x="-5%" y="-12%" width="110%" height="125%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="wob"/><feGaussianBlur in="wob" stdDeviation=".45" result="soft"/><feComponentTransfer in="soft" result="bleed"><feFuncA type="linear" slope="2.4" intercept="-.55"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55" result="grA"/><feComposite in="bleed" in2="grA" operator="in"/></filter>
     <symbol id="flower" viewBox="0 0 200 200" overflow="visible">
       <g fill="var(--p)">
@@ -31,11 +43,18 @@
   <p class="to">With love, to you</p>
   <p class="sub">A NIKKAH INVITATION</p>
   <div class="env" id="env">
-    <div class="back"></div>
-    <div class="letter"><b>Shalu &amp; Shibly</b><span>26 DECEMBER 2026</span></div>
-    <div class="front"></div>
-    <div class="flap"></div>
-    <button class="seal" id="seal" aria-label="Break the seal to open the invitation">S&amp;S</button>
+    <div class="paper">
+      <div class="back"></div>
+      <div class="letter"><b>Shalu &amp; Shibly</b><span>26 DECEMBER 2026</span></div>
+      <div class="front">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M0 4L150 114 300 4" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" filter="url(#bl)"/><path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M0 200L150 110M300 200L150 110" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+      <div class="flap">
+        <div class="ff"><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+        <div class="fb"></div>
+      </div>
+    </div>
+    <button class="seal" id="seal" aria-label="Break the seal to open the invitation"><svg class="half l" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg><svg class="half r" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg></button>
   </div>
   <p class="hint" id="hint">Tap the seal to open</p>
 </main>
@@ -90,6 +109,7 @@
             <div>
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="26" height="23" rx="3"/><path d="M3 13h26M10 3v6M22 3v6M9 18h2M15 18h2M21 18h2M9 24h2M15 24h2M21 24h2"/></svg>
               <small>SATURDAY</small><span class="d">26</span><small>DEC 2026</small>
+              <a class="act" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nikkah+of+Shalu+%26+Shibly&amp;dates=20261226T100000/20261226T130000&amp;ctz=Asia/Kolkata&amp;details=Nikkah+ceremony+of+Shalu+and+Shibly.+With+love+and+joy%2C+Anjala+and+Vishan.&amp;location=Alliance+Convention+Center%2C+Kulapparamb%2C+Alanallur">Add to calendar</a>
             </div>
             <div>
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><path d="M16 8v8l5 4"/></svg>
@@ -98,6 +118,7 @@
             <div>
               <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a9 9 0 0 0-9 9c0 7 9 19 9 19s9-12 9-19a9 9 0 0 0-9-9zm0 12.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
               <small>VENUE</small><small>ALLIANCE CONVENTION CENTER, KULAPPARAMB, ALANALLUR</small>
+              <a class="act" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Alliance+Convention+Center+Kulapparamb+Alanallur">Open in Maps</a>
             </div>
           </div>
         </div>
