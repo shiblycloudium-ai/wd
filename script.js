@@ -1,92 +1,286 @@
-(function(){
-  var env=document.getElementById('env'),seal=document.getElementById('seal'),hint=document.getElementById('hint'),
-      es=document.getElementById('envScene'),cs=document.getElementById('cardScene'),busy=false;
 
-  function petals(){
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    for(var i=0;i<22;i++){
-      var p=document.createElement('div');
-      p.className='petal'+(i%3===0?' c':'');
-      p.style.left=Math.random()*100+'vw';
-      p.style.setProperty('--dx',(Math.random()*160-80)+'px');
-      p.style.animationDuration=(5+Math.random()*5)+'s';
-      p.style.animationDelay=(Math.random()*2.5)+'s';
-      document.body.appendChild(p);
-      setTimeout(function(el){el.remove()},11000,p);
+(function () {
+  const env = document.getElementById("env");
+  const seal = document.getElementById("seal");
+  const hint = document.getElementById("hint");
+  const envScene = document.getElementById("envScene");
+  const cardScene = document.getElementById("cardScene");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy = false;
+
+  function petals() {
+    if (reducedMotion) return;
+
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal" + (i % 3 === 0 ? " c" : "");
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+      petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+      petal.style.animationDelay = (Math.random() * 2.5) + "s";
+      document.body.appendChild(petal);
+      window.setTimeout(() => petal.remove(), 11000);
     }
   }
-  function open(){
-    if(busy)return; busy=true;
-    env.classList.add('open'); hint.classList.add('gone');
-    setTimeout(function(){es.classList.add('leave')},2500);
-    setTimeout(function(){cs.classList.add('on');cs.scrollTop=0;petals();busy=false},2650);
-  }
-  seal.addEventListener('click',open);
 
-  document.getElementById('replay').addEventListener('click',function(){
-    cs.classList.remove('on');
-    setTimeout(function(){es.classList.remove('leave');env.classList.remove('open');hint.classList.remove('gone')},600);
+  function openInvitation() {
+    if (busy) return;
+    busy = true;
+
+    env.classList.add("open");
+    hint.classList.add("gone");
+
+    window.setTimeout(() => {
+      envScene.classList.add("leave");
+    }, 2500);
+
+    window.setTimeout(() => {
+      cardScene.classList.add("on");
+      cardScene.scrollTop = 0;
+      petals();
+      busy = false;
+    }, 2650);
+  }
+
+  seal.addEventListener("click", openInvitation);
+
+  document.getElementById("toDate").addEventListener("click", () => {
+    document.getElementById("page3").scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start"
+    });
   });
 
-  /* ---------- page 3: scratch-off foil ---------- */
-  var cv=document.getElementById('sc'),box=document.getElementById('scratchBox'),skip=document.getElementById('skip'),
-      drawing=false,fin=false,lx=0,ly=0,lastChk=0,lastW=0;
+  document.getElementById("replay").addEventListener("click", () => {
+    cardScene.classList.remove("on");
 
-  function paint(){
-    var w=cv.offsetWidth,h=cv.offsetHeight,d=window.devicePixelRatio||1,i,j,k,r,cx,x;
-    if(!w||!h)return; lastW=w;
-    cv.width=w*d;cv.height=h*d;
-    x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';
-    var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#7d1022');g.addColorStop(.45,'#a52a40');g.addColorStop(1,'#6a0d1b');
-    x.fillStyle=g;x.fillRect(0,0,w,h);
-    x.strokeStyle='rgba(216,176,104,.3)';x.lineWidth=1;
-    for(i=0;i<w+40;i+=44){for(j=0,r=0;j<h+40;j+=44,r++){cx=i+(r%2?22:0);
-      for(k=0;k<6;k++){x.save();x.translate(cx,j);x.rotate(k*Math.PI/3);x.beginPath();x.ellipse(0,-7,3,6,0,0,6.3);x.stroke();x.restore();}}}
-    for(i=0;i<1100;i++){x.fillStyle=Math.random()<.5?'rgba(255,230,170,.18)':'rgba(0,0,0,.14)';x.fillRect(Math.random()*w,Math.random()*h,1.4,1.4);}
-    x.strokeStyle='rgba(232,196,120,.85)';x.lineWidth=1.5;x.strokeRect(8,8,w-16,h-16);
-    x.textAlign='center';x.fillStyle='#ecc97f';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=3;
-    x.font='46px "Pinyon Script",cursive';x.fillText('Scratch here',w/2,h/2+4);
-    x.font='600 11px Cinzel,serif';try{x.letterSpacing='2px'}catch(e){}
-    x.fillText('TO REVEAL THE DATE & VENUE',w/2,h/2+34);
-    try{x.letterSpacing='0px'}catch(e){}
-    x.shadowBlur=0;
-  }
-  function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*cv.offsetWidth,(e.clientY-r.top)/r.height*cv.offsetHeight];}
-  function stroke(a,b,c,d){var x=cv.getContext('2d');x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineJoin='round';x.lineWidth=40;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();}
-  function check(){
-    var data,n=0,c=0,i;
-    try{data=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data}catch(e){return}
-    for(i=3;i<data.length;i+=388){n++;if(data[i]<40)c++;}
-    if(n&&c/n>.45)finish();
-  }
-  function finish(){
-    if(fin)return; fin=true;
-    cv.classList.add('done');box.classList.add('done');skip.classList.add('gone');petals();
-  }
-  cv.addEventListener('pointerdown',function(e){
-    if(fin)return; drawing=true;
-    try{cv.setPointerCapture(e.pointerId)}catch(_){}
-    var p=pos(e);lx=p[0];ly=p[1];stroke(lx,ly,lx,ly);e.preventDefault();
+    window.setTimeout(() => {
+      envScene.classList.remove("leave");
+      env.classList.remove("open");
+      hint.classList.remove("gone");
+    }, 600);
   });
-  cv.addEventListener('pointermove',function(e){
-    if(!drawing||fin)return;
-    var p=pos(e);stroke(lx,ly,p[0],p[1]);lx=p[0];ly=p[1];
-    if(Date.now()-lastChk>500){lastChk=Date.now();check();}
-  });
-  function end(){if(!drawing)return;drawing=false;check();}
-  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  skip.addEventListener('click',finish);
-  document.getElementById('cue').addEventListener('click',function(){
-    document.getElementById('page3').scrollIntoView({behavior:'smooth',block:'center'});
-  });
-  document.getElementById('replay').addEventListener('click',function(){
-    setTimeout(function(){
-      fin=false;cv.classList.remove('done');box.classList.remove('done');skip.classList.remove('gone');paint();cs.scrollTop=0;
-    },700);
-  });
-  window.addEventListener('resize',function(){if(!fin&&cv.offsetWidth!==lastW)paint();});
-  paint();
-  if(document.fonts&&document.fonts.load){
-    Promise.all([document.fonts.load('46px "Pinyon Script"'),document.fonts.load('600 11px Cinzel')]).then(function(){if(!fin&&!drawing)paint()},function(){});
+
+  // THREE INDEPENDENT DATE SCRATCH POPPERS
+
+  const canvases = Array.from(
+    document.querySelectorAll(".popper-foil")
+  );
+
+  const revealed = new Set();
+  const progress = document.getElementById("scratchProgress");
+  const finale = document.getElementById("dateFinale");
+  const skip = document.getElementById("skip");
+  const toLocation = document.getElementById("toLocation");
+
+  function drawFoil(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const size = Math.max(1, Math.round(rect.width));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const gradient = ctx.createLinearGradient(0, 0, size, size);
+    gradient.addColorStop(0, "#7d1022");
+    gradient.addColorStop(0.48, "#a52a40");
+    gradient.addColorStop(1, "#6a0d1b");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+
+    // Gold floral pattern
+    ctx.strokeStyle = "rgba(216,176,104,.48)";
+    ctx.lineWidth = 1;
+
+    for (let y = 12; y < size; y += 25) {
+      for (let x = 12; x < size; x += 25) {
+        for (let k = 0; k < 6; k++) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(k * Math.PI / 3);
+          ctx.beginPath();
+          ctx.ellipse(0, -4, 2.2, 4.2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f6e0a3";
+    ctx.font = 'italic 16px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText("Scratch", size / 2, size / 2 + 5);
+
+    ctx.strokeStyle = "rgba(246,224,163,.85)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+    ctx.stroke();
   }
+
+  function completeCircle(canvas) {
+    if (revealed.has(canvas)) return;
+
+    revealed.add(canvas);
+    canvas.classList.add("scratched");
+
+    const popper = canvas.closest(".popper");
+    popper.classList.add("revealed");
+
+    if (revealed.size === canvases.length) {
+      progress.textContent = "Your special day is revealed!";
+      finale.hidden = false;
+      skip.hidden = true;
+      toLocation.hidden = false;
+      petals();
+    } else {
+      const remaining = canvases.length - revealed.size;
+
+      progress.textContent =
+        remaining +
+        " little surprise" +
+        (remaining === 1 ? "" : "s") +
+        " left to reveal";
+    }
+  }
+
+  function point(event, canvas) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }
+
+  canvases.forEach((canvas) => {
+    drawFoil(canvas);
+
+    let drawing = false;
+    let last = null;
+    let lastCheck = 0;
+
+    function erase(from, to) {
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 27 * Math.min(scaleX, scaleY);
+
+      ctx.beginPath();
+      ctx.moveTo(from.x * scaleX, from.y * scaleY);
+      ctx.lineTo(to.x * scaleX, to.y * scaleY);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function checkProgress() {
+      const ctx = canvas.getContext("2d");
+      const pixels = ctx.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      ).data;
+
+      let transparent = 0;
+      let samples = 0;
+
+      for (let i = 3; i < pixels.length; i += 64) {
+        samples++;
+
+        if (pixels[i] < 80) {
+          transparent++;
+        }
+      }
+
+      if (samples && transparent / samples > 0.42) {
+        completeCircle(canvas);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (event) => {
+      if (revealed.has(canvas)) return;
+
+      drawing = true;
+      canvas.setPointerCapture(event.pointerId);
+
+      last = point(event, canvas);
+      erase(last, last);
+
+      event.preventDefault();
+    });
+
+    canvas.addEventListener("pointermove", (event) => {
+      if (!drawing || revealed.has(canvas)) return;
+
+      const current = point(event, canvas);
+
+      erase(last, current);
+      last = current;
+
+      if (Date.now() - lastCheck > 350) {
+        lastCheck = Date.now();
+        checkProgress();
+      }
+    });
+
+    function endStroke() {
+      if (!drawing) return;
+
+      drawing = false;
+      checkProgress();
+    }
+
+    canvas.addEventListener("pointerup", endStroke);
+    canvas.addEventListener("pointercancel", endStroke);
+  });
+
+  // REVEAL ALL BUTTON
+
+  skip.addEventListener("click", () => {
+    canvases.forEach(completeCircle);
+  });
+
+  // GO TO SEPARATE VENUE PAGE
+
+  toLocation.addEventListener("click", () => {
+    document.getElementById("locationPage").scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "center"
+    });
+  });
+
+  // REDRAW SCRATCH FOILS WHEN SCREEN SIZE CHANGES
+
+  window.addEventListener("resize", () => {
+    canvases.forEach((canvas) => {
+      if (!revealed.has(canvas)) {
+        drawFoil(canvas);
+      }
+    });
+  });
+
+  window.addEventListener("load", () => {
+    canvases.forEach((canvas) => {
+      if (!revealed.has(canvas)) {
+        drawFoil(canvas);
+      }
+    });
+  });
 })();

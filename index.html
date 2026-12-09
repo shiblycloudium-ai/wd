@@ -1,134 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shalu &amp; Shibly – Nikkah Invitation</title>
-<meta name="claude:search" content="An animated wedding invitation website. A sealed crimson envelope opens when the gold seal is tapped, revealing a cream and red floral Nikkah invitation for Shalu and Shibly with date, time, venue, map link and a countdown. Similar to a digital e-card or save-the-date.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Cinzel:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Cinzel:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="wf" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
-    <radialGradient id="wg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e0a3"/><stop offset=".5" stop-color="#d8b068"/><stop offset="1" stop-color="#94692a"/></radialGradient>
-    <radialGradient id="wg2" cx="65%" cy="70%" r="80%"><stop offset="0" stop-color="#e9c983"/><stop offset=".6" stop-color="#c79c52"/><stop offset="1" stop-color="#a47a36"/></radialGradient>
-    <symbol id="wax" viewBox="0 0 100 100" overflow="visible">
-      <g filter="url(#wf)"><path d="M50 3C62 3 66 10 77 13 88 17 96 27 95 40 94 52 99 58 93 71 88 83 78 88 67 92 57 96 47 99 36 94 24 89 14 82 9 68 5 58 3 46 8 34 12 23 20 14 31 10 38 7 41 3 50 3Z" fill="url(#wg)"/></g>
-      <circle cx="50" cy="50" r="33" fill="url(#wg2)"/>
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="translate(-1.2,-1.2)"/>
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#6b4c18" stroke-opacity=".6" stroke-width="2" transform="translate(.8,.8)"/>
-      <text x="50.8" y="63" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#fff" fill-opacity=".55">S&amp;S</text>
-      <text x="50" y="62" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#7d1022">S&amp;S</text>
-      <ellipse cx="33" cy="22" rx="15" ry="5.5" fill="#fff" opacity=".4" transform="rotate(-28 33 22)"/>
-    </symbol>
-    <filter id="ink" x="-5%" y="-12%" width="110%" height="125%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="wob"/><feGaussianBlur in="wob" stdDeviation=".45" result="soft"/><feComponentTransfer in="soft" result="bleed"><feFuncA type="linear" slope="2.4" intercept="-.55"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="gr"/><feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55" result="grA"/><feComposite in="bleed" in2="grA" operator="in"/></filter>
-    <symbol id="flower" viewBox="0 0 200 200" overflow="visible">
-      <g fill="var(--p)">
-        <g id="ring"><ellipse cx="100" cy="52" rx="30" ry="50"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(45 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(90 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(135 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(180 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(225 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(270 100 100)"/><ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(315 100 100)"/></g>
-      </g>
-      <g fill="var(--p2)" opacity=".55" transform="rotate(22 100 100) scale(.7) translate(43 43)"><use href="#ring"/></g>
-      <circle cx="100" cy="100" r="17" fill="var(--c)"/>
-      <g fill="#d9c9bc"><circle cx="100" cy="88" r="2.4"/><circle cx="110" cy="94" r="2.4"/><circle cx="110" cy="106" r="2.4"/><circle cx="100" cy="112" r="2.4"/><circle cx="90" cy="106" r="2.4"/><circle cx="90" cy="94" r="2.4"/><circle cx="100" cy="100" r="2.4"/></g>
-    </symbol>
-  </defs>
+<defs>
+<filter id="wf" x="-12%" y="-12%" width="124%" height="124%">
+<feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="t"/>
+<feDisplacementMap in="SourceGraphic" in2="t" scale="5"/>
+</filter>
+<radialGradient id="wg" cx="35%" cy="30%" r="80%">
+<stop offset="0" stop-color="#f6e0a3"/>
+<stop offset=".5" stop-color="#d8b068"/>
+<stop offset="1" stop-color="#94692a"/>
+</radialGradient>
+<radialGradient id="wg2" cx="65%" cy="70%" r="80%">
+<stop offset="0" stop-color="#e9c983"/>
+<stop offset=".6" stop-color="#c79c52"/>
+<stop offset="1" stop-color="#a47a36"/>
+</radialGradient>
+<symbol id="wax" viewBox="0 0 100 100" overflow="visible">
+<g filter="url(#wf)">
+<path d="M50 3C62 3 66 10 77 13 88 17 96 27 95 40 94 52 99 58 93 71 88 83 78 88 67 92 57 96 47 99 36 94 24 89 14 82 9 68 5 58 3 46 8 34 12 23 20 14 31 10 38 7 41 3 50 3Z" fill="url(#wg)"/>
+</g>
+<circle cx="50" cy="50" r="33" fill="url(#wg2)"/>
+<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="translate(-1.2,-1.2)"/>
+<circle cx="50" cy="50" r="33" fill="none" stroke="#6b4c18" stroke-opacity=".6" stroke-width="2" transform="translate(.8,.8)"/>
+<text x="50.8" y="63" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#fff" fill-opacity=".55">S&amp;S</text>
+<text x="50" y="62" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="35" fill="#7d1022">S&amp;S</text>
+<ellipse cx="33" cy="22" rx="15" ry="5.5" fill="#fff" opacity=".4" transform="rotate(-28 33 22)"/>
+</symbol>
+
+<filter id="ink" x="-8%" y="-30%" width="116%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="warp"/>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="2" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+<feGaussianBlur in="wob" stdDeviation=".45" result="soft"/>
+<feComponentTransfer in="soft" result="bleed">
+<feFuncA type="linear" slope="2.4" intercept="-.55"/>
+</feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="gr"/>
+<feColorMatrix in="gr" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.55" result="grA"/>
+<feComposite in="bleed" in2="grA" operator="in"/>
+</filter>
+
+<symbol id="flower" viewBox="0 0 200 200" overflow="visible">
+<g fill="var(--p)">
+<g id="ring">
+<ellipse cx="100" cy="52" rx="30" ry="50"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(45 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(90 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(135 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(180 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(225 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(270 100 100)"/>
+<ellipse cx="100" cy="52" rx="30" ry="50" transform="rotate(315 100 100)"/>
+</g>
+</g>
+<g fill="var(--p2)" opacity=".55" transform="rotate(22 100 100) scale(.7) translate(43 43)">
+<use href="#ring"/>
+</g>
+<circle cx="100" cy="100" r="17" fill="var(--c)"/>
+<g fill="#d9c9bc">
+<circle cx="100" cy="88" r="2.4"/><circle cx="110" cy="94" r="2.4"/>
+<circle cx="110" cy="106" r="2.4"/><circle cx="100" cy="112" r="2.4"/>
+<circle cx="90" cy="106" r="2.4"/><circle cx="90" cy="94" r="2.4"/>
+<circle cx="100" cy="100" r="2.4"/>
+</g>
+</symbol>
+</defs>
 </svg>
 
 <!-- PAGE 1: SEALED ENVELOPE -->
 <main class="scene" id="envScene">
-  <p class="to">With love, to you</p>
-  <p class="sub">A NIKKAH INVITATION</p>
-  <div class="env" id="env">
-    <div class="paper">
-      <div class="back"></div>
-      <div class="letter"><b>Shalu &amp; Shibly</b><span>26 DECEMBER 2026</span></div>
-      <div class="front">
-        <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M0 4L150 114 300 4" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" filter="url(#bl)"/><path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M0 200L150 110M300 200L150 110" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-      </div>
-      <div class="flap">
-        <div class="ff"><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
-        <div class="fb"></div>
-      </div>
-    </div>
-    <button class="seal" id="seal" aria-label="Break the seal to open the invitation"><svg class="half l" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg><svg class="half r" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg></button>
-  </div>
-  <p class="hint" id="hint">Tap the seal to open</p>
+<p class="to">With love, to you</p>
+<p class="sub">A NIKKAH INVITATION</p>
+
+<div class="env" id="env">
+<div class="paper">
+<div class="back"></div>
+<div class="letter">
+<b>Shalu &amp; Shibly</b>
+<span>26 DECEMBER 2026</span>
+</div>
+<div class="front">
+<svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+<path d="M0 4L150 114 300 4" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" filter="url(#bl)"/>
+<path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path d="M0 200L150 110M300 200L150 110" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+</svg>
+</div>
+<div class="flap">
+<div class="ff">
+<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0L150 110 300 0" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</svg>
+</div>
+<div class="fb"></div>
+</div>
+</div>
+<button class="seal" id="seal" aria-label="Break the seal to open the invitation">
+<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg>
+</button>
+</div>
+<p class="hint" id="hint">Tap the seal to open</p>
 </main>
 
 <!-- PAGE 2: INVITATION CARD -->
 <section class="scene" id="cardScene" aria-live="polite">
-  <article class="card" id="card">
-    <svg class="fl red" style="--s:150px;--x:2%;--y:2%;--r:-10;--t:8s"><use href="#flower"/></svg>
-    <svg class="fl red" style="--s:120px;--x:-3%;--y:19%;--r:20;--t:9s"><use href="#flower"/></svg>
-    <svg class="fl red" style="--s:130px;--x:-2%;--y:36%;--r:5;--t:7s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:160px;--x:104%;--y:2%;--r:15;--t:9s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:120px;--x:106%;--y:17%;--r:-8;--t:7s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:120px;--x:-4%;--y:56%;--r:30;--t:8s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:110px;--x:106%;--y:76%;--r:0;--t:9s"><use href="#flower"/></svg>
-    <svg class="fl red" style="--s:150px;--x:100%;--y:97%;--r:12;--t:8s"><use href="#flower"/></svg>
-    <svg class="fl red" style="--s:130px;--x:62%;--y:101%;--r:-20;--t:7s"><use href="#flower"/></svg>
+<article class="card" id="card">
+<svg class="fl red" style="--s:150px;--x:-1%;--y:1%;--r:-10;--t:8s"><use href="#flower"/></svg>
+<svg class="fl red" style="--s:115px;--x:-9%;--y:15%;--r:20;--t:9s"><use href="#flower"/></svg>
+<svg class="fl red" style="--s:135px;--x:-8%;--y:31%;--r:5;--t:7s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:125px;--x:-7%;--y:49%;--r:30;--t:8s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:150px;--x:104%;--y:1%;--r:15;--t:9s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:115px;--x:109%;--y:16%;--r:-8;--t:7s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:105px;--x:110%;--y:42%;--r:12;--t:8s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:110px;--x:109%;--y:70%;--r:0;--t:9s"><use href="#flower"/></svg>
+<svg class="fl red" style="--s:150px;--x:101%;--y:97%;--r:12;--t:8s"><use href="#flower"/></svg>
+<svg class="fl red" style="--s:130px;--x:64%;--y:102%;--r:-20;--t:7s"><use href="#flower"/></svg>
 
-    <svg class="couple" viewBox="0 0 140 200" aria-hidden="true">
-      <path d="M44 62 C20 100 10 160 2 200 H92 C86 150 78 100 62 66Z" fill="#8c1d2f"/>
-      <path d="M44 38 C30 60 26 120 6 196 L28 196 C40 140 52 90 60 60Z" fill="#a52a40" opacity=".85"/>
-      <circle cx="54" cy="44" r="12" fill="#e9bfa4"/>
-      <path d="M40 40 C42 24 66 22 68 40 C64 34 46 34 40 40Z" fill="#4a2a24"/>
-      <path d="M40 38 C34 70 40 110 26 150" stroke="#d8b068" stroke-width="1.2" fill="none" opacity=".6"/>
-      <path d="M92 62 C92 56 110 56 112 62 L124 200 H88Z" fill="#1d1a1b"/>
-      <rect x="80" y="64" width="42" height="136" rx="10" fill="#242122"/>
-      <circle cx="102" cy="40" r="13" fill="#e2b496"/>
-      <path d="M88 38 C90 22 116 22 116 38 C112 30 94 30 88 38Z" fill="#17120f"/>
-    </svg>
+<div class="couple">
+<img src="couple.png" alt="Bride and groom">
+</div>
 
-    <div class="inner">
-      <p class="bism rv" style="--i:0" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <p class="cap big rv" style="--i:1">SHAHUL HAMEED &amp; SALEENA HAMEED</p>
-      <p class="cap rv" style="--i:2">WE CORDIALLY INVITE YOU TO THE<br>NIKKAH CEREMONY OF OUR DAUGHTER</p>
-      <h1 class="names rv" style="--i:3">Shalu<span class="amp">&amp;</span>Shibly</h1>
+<div class="inner">
+<p class="bism rv" style="--i:0" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<p class="cap big rv" style="--i:1">SHAHUL HAMEED &amp; SALEENA HAMEED</p>
+<svg class="orn rv" style="--i:2" viewBox="0 0 200 14" fill="none" aria-hidden="true">
+<path d="M4 7h74M122 7h74" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<path d="M100 1l6 6-6 6-6-6z" fill="currentColor"/>
+<path d="M86 7l3-3 3 3-3 3zM108 7l3-3 3 3-3 3z" fill="#d8b068"/>
+<circle cx="80" cy="7" r="1.6" fill="#d8b068"/><circle cx="120" cy="7" r="1.6" fill="#d8b068"/>
+</svg>
+<p class="cap rv" style="--i:3">WE CORDIALLY INVITE YOU TO THE NIKKAH CEREMONY OF OUR DAUGHTER</p>
+<h1 class="names rv" style="--i:4">Shalu<span class="amp">&amp;</span>Shibly</h1>
+<svg class="orn rv" style="--i:5" viewBox="0 0 200 14" fill="none" aria-hidden="true">
+<path d="M4 7h74M122 7h74" stroke="currentColor" stroke-width="1" opacity=".7"/>
+<path d="M100 1l6 6-6 6-6-6z" fill="currentColor"/>
+<path d="M86 7l3-3 3 3-3 3zM108 7l3-3 3 3-3 3z" fill="#d8b068"/>
+<circle cx="80" cy="7" r="1.6" fill="#d8b068"/><circle cx="120" cy="7" r="1.6" fill="#d8b068"/>
+</svg>
+<p class="cap love rv" style="--i:6">WITH LOVE AND JOY,<br>ANJALA AND VISHAN</p>
+<button class="scroll-cue rv" style="--i:7" id="toDate" type="button" aria-label="Scroll to the date" title="Scroll to the date">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v16m-6-6 6 6 6-6"/>
+</svg>
+</button>
+</div>
+<div style="height:210px"></div>
+</article>
 
-      <p class="cap love rv" style="--i:4">WITH LOVE AND JOY,<br>ANJALA AND VISHAN</p>
-      <button class="cue rv" style="--i:5" id="cue" type="button">Scroll for the date &amp; venue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-    </div>
-    <div style="height:210px"></div>
-  </article>
-  <article class="card page3" id="page3">
-    <svg class="fl red" style="--s:130px;--x:3%;--y:1%;--r:-10;--t:8s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:140px;--x:102%;--y:3%;--r:15;--t:9s"><use href="#flower"/></svg>
-    <svg class="fl crm" style="--s:130px;--x:-2%;--y:99%;--r:25;--t:7s"><use href="#flower"/></svg>
-    <svg class="fl red" style="--s:140px;--x:102%;--y:99%;--r:8;--t:8s"><use href="#flower"/></svg>
-    <div class="inner">
-      <h2 class="p3t">Save the Date</h2>
-      <p class="p3s">Scratch the foil to see when and where</p>
-      <div class="scratch" id="scratchBox">
-        <div class="reveal">
-          <div class="det">
-            <div>
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="26" height="23" rx="3"/><path d="M3 13h26M10 3v6M22 3v6M9 18h2M15 18h2M21 18h2M9 24h2M15 24h2M21 24h2"/></svg>
-              <small>SATURDAY</small><span class="d">26</span><small>DEC 2026</small>
-              <a class="act" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nikkah+of+Shalu+%26+Shibly&amp;dates=20261226T100000/20261226T130000&amp;ctz=Asia/Kolkata&amp;details=Nikkah+ceremony+of+Shalu+and+Shibly.+With+love+and+joy%2C+Anjala+and+Vishan.&amp;location=Alliance+Convention+Center%2C+Kulapparamb%2C+Alanallur">Add to calendar</a>
-            </div>
-            <div>
-              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="13"/><path d="M16 8v8l5 4"/></svg>
-              <small>AT</small><span class="t">10:00 AM</span>
-            </div>
-            <div>
-              <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 2a9 9 0 0 0-9 9c0 7 9 19 9 19s9-12 9-19a9 9 0 0 0-9-9zm0 12.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
-              <small>VENUE</small><small>ALLIANCE CONVENTION CENTER, KULAPPARAMB, ALANALLUR</small>
-              <a class="act" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Alliance+Convention+Center+Kulapparamb+Alanallur">Open in Maps</a>
-            </div>
-          </div>
-        </div>
-        <canvas id="sc" role="img" aria-label="Scratch-off foil covering the date and venue"></canvas>
-      </div>
-      <button class="skip" id="skip" type="button">Can’t scratch? Reveal it</button>
-      <p class="cap fin">IN SHA’ ALLAH, WE LOOK FORWARD<br>TO CELEBRATING WITH YOU</p>
-    </div>
-  </article>
-  <button class="replay" id="replay">Close the envelope</button>
+<!-- PAGE 3: THREE DATE SCRATCH POPPERS -->
+<article class="card page3" id="page3">
+<svg class="fl red" style="--s:130px;--x:3%;--y:1%;--r:-10;--t:8s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:140px;--x:102%;--y:3%;--r:15;--t:9s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:130px;--x:-2%;--y:99%;--r:25;--t:7s"><use href="#flower"/></svg>
+<svg class="fl red" style="--s:140px;--x:102%;--y:99%;--r:8;--t:8s"><use href="#flower"/></svg>
+<div class="inner">
+<h2 class="p3t">A Little Surprise</h2>
+<p class="p3s">Scratch each circle to reveal our special day</p>
+
+<div class="date-poppers" aria-label="Scratch the three circles to reveal the wedding date">
+<div class="popper">
+<div class="popper-reveal"><span class="popper-value">26</span><small>DAY</small></div>
+<canvas class="popper-foil" data-index="0" aria-label="Scratch to reveal the day"></canvas>
+</div>
+<div class="popper">
+<div class="popper-reveal"><span class="popper-value">DEC</span><small>MONTH</small></div>
+<canvas class="popper-foil" data-index="1" aria-label="Scratch to reveal the month"></canvas>
+</div>
+<div class="popper">
+<div class="popper-reveal"><span class="popper-value">2026</span><small>YEAR</small></div>
+<canvas class="popper-foil" data-index="2" aria-label="Scratch to reveal the year"></canvas>
+</div>
+</div>
+
+<!-- <p class="scratch-progress" id="scratchProgress" aria-live="polite">3 little surprises waiting to be revealed</p> -->
+
+<div class="date-finale" id="dateFinale" hidden>
+<!-- <p class="date-complete">26 December 2026</p> -->
+<a class="save-date" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nikkah+of+Shalu+%26+Shibly&amp;dates=20261226/20261227&amp;ctz=Asia%2FKolkata&amp;details=Nikkah+ceremony+of+Shalu+and+Shibly.+With+love+and+joy%2C+Anjala+and+Vishan." target="_blank" rel="noopener">Save the Date <span aria-hidden="true">↗</span></a>
+<p class="final-note">IN SHA’ ALLAH, WE CAN’T WAIT TO CELEBRATE WITH YOU</p>
+</div>
+
+<button class="skip" id="skip" type="button">Reveal all three</button>
+<button class="next-location" id="toLocation" type="button" aria-label="Scroll to the venue" title="Scroll to the venue" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v16m-6-6 6 6 6-6"/>
+</svg>
+</button>
+</div>
+</article>
+
+<!-- PAGE 4: LOCATION -->
+<article class="card page3 location-page" id="locationPage">
+<svg class="fl red" style="--s:130px;--x:3%;--y:1%;--r:-10;--t:8s"><use href="#flower"/></svg>
+<svg class="fl crm" style="--s:140px;--x:102%;--y:3%;--r:15;--t:9s"><use href="#flower"/></svg>
+<div class="inner">
+<h2 class="p3t">Where We Gather</h2>
+<p class="p3s">We would be delighted to celebrate with you</p>
+<div class="venue-panel">
+<span class="venue-kicker">THE NIKKAH CELEBRATION</span>
+<h3>Alliance Convention Center</h3>
+<p>Kulapparamb, Alanallur</p>
+<a class="save-date map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Alliance+Convention+Center+Kulapparamb+Alanallur" target="_blank" rel="noopener">Open Location in Maps <span aria-hidden="true">↗</span></a>
+</div>
+<p class="cap fin">IN SHA’ ALLAH, WE LOOK FORWARD<br>TO CELEBRATING WITH YOU</p>
+</div>
+</article>
+
+<button class="replay" id="replay">Close the envelope</button>
 </section>
 
 <script src="script.js"></script>
