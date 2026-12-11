@@ -8,6 +8,62 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let busy = false;
 
+  function randomBetween(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function flyButterfly(butterfly, index) {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const fromLeft = index % 2 === 0;
+    const direction = fromLeft ? 1 : -1;
+    const startX = fromLeft ? -90 : width + 90;
+    const endX = fromLeft ? width + 90 : -90;
+    const baseY = randomBetween(height * .16, height * .82);
+    const scale = randomBetween(.42, .82);
+    const keyframes = [];
+
+    for (let point = 0; point <= 10; point++) {
+      const progress = point / 10;
+      const x = startX + (endX - startX) * progress;
+      const y = baseY + Math.sin(progress * Math.PI * randomBetween(2.2, 4.2)) * randomBetween(45, 130);
+      const drift = Math.cos(progress * Math.PI * 3) * randomBetween(8, 26);
+      const tilt = direction * randomBetween(-13, 13) + Math.sin(progress * Math.PI * 2) * 8;
+
+      keyframes.push({
+        transform: `translate3d(${x}px, ${y + drift}px, 0) scale(${scale}) rotate(${tilt}deg)`,
+        offset: progress
+      });
+    }
+
+    const flight = butterfly.animate(keyframes, {
+      duration: randomBetween(10500, 21000),
+      delay: randomBetween(-9000, 0),
+      easing: "linear",
+      iterations: 1,
+      fill: "both"
+    });
+
+    flight.addEventListener("finish", () => flyButterfly(butterfly, index));
+
+    const flapDuration = randomBetween(240, 560);
+    const art = butterfly.querySelector("svg");
+    art.animate([
+      { transform: "scaleX(1) rotateY(0deg)" },
+      { transform: "scaleX(.28) rotateY(24deg)" },
+      { transform: "scaleX(.76) rotateY(-10deg)" },
+      { transform: "scaleX(1) rotateY(0deg)" }
+    ], {
+      duration: flapDuration,
+      easing: "ease-in-out",
+      iterations: Infinity
+    });
+  }
+
+  if (!reducedMotion && typeof Element.prototype.animate === "function") {
+    document.querySelectorAll(".butterfly").forEach(flyButterfly);
+  }
+
   function petals() {
     if (reducedMotion) return;
 
@@ -70,8 +126,20 @@
   const revealed = new Set();
   const progress = document.getElementById("scratchProgress");
   const finale = document.getElementById("dateFinale");
+  const countdown = document.getElementById("countdown");
   const skip = document.getElementById("skip");
   const toLocation = document.getElementById("toLocation");
+
+  function updateCountdown() {
+    // No ceremony time is listed, so count down to midnight on the wedding day in Kolkata.
+    const target = new Date("2026-12-26T00:00:00+05:30").getTime();
+    const seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    document.getElementById("countDays").textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+    document.getElementById("countHours").textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+    document.getElementById("countMinutes").textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+    document.getElementById("countSeconds").textContent = String(seconds % 60).padStart(2, "0");
+  }
+  let countdownInterval;
 
   function drawFoil(canvas) {
     const rect = canvas.getBoundingClientRect();
@@ -114,11 +182,6 @@
       }
     }
 
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f6e0a3";
-    ctx.font = 'italic 16px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText("Scratch", size / 2, size / 2 + 5);
-
     ctx.strokeStyle = "rgba(246,224,163,.85)";
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -136,19 +199,23 @@
     popper.classList.add("revealed");
 
     if (revealed.size === canvases.length) {
-      progress.textContent = "Your special day is revealed!";
+      if (progress) progress.textContent = "Your special day is revealed!";
       finale.hidden = false;
+      countdown.hidden = false;
+      updateCountdown();
+      countdownInterval = countdownInterval || window.setInterval(updateCountdown, 1000);
       skip.hidden = true;
       toLocation.hidden = false;
       petals();
     } else {
       const remaining = canvases.length - revealed.size;
-
-      progress.textContent =
-        remaining +
-        " little surprise" +
-        (remaining === 1 ? "" : "s") +
-        " left to reveal";
+      if (progress) {
+        progress.textContent =
+          remaining +
+          " little surprise" +
+          (remaining === 1 ? "" : "s") +
+          " left to reveal";
+      }
     }
   }
 
