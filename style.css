@@ -541,10 +541,17 @@ body{
 .page3 .inner{padding:0 4px}
 
 .p3t{
-  font:400 clamp(46px,13vw,58px)/1.1 "Pinyon Script",cursive;
+  font-family:"Cinzel",serif;
+  font-size:clamp(27px,8vw,36px);
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:.065em;
   color:var(--crimson);
-  margin:4px 0 2px;
-  filter:url(#ink);
+  width:min(88%,360px);
+  margin:8px auto 6px;
+  text-align:center;
+  text-wrap:balance;
+  filter:none;
 }
 
 .p3s{
