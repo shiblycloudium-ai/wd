@@ -88,14 +88,14 @@
 
     window.setTimeout(() => {
       envScene.classList.add("leave");
-    }, 2500);
+    }, 3500);
 
     window.setTimeout(() => {
       cardScene.classList.add("on");
       cardScene.scrollTop = 0;
       petals();
       busy = false;
-    }, 2650);
+    }, 3650);
   }
 
   seal.addEventListener("click", openInvitation);
