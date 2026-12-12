@@ -111,15 +111,26 @@
     gradient.addColorStop(0.48, "#a52a40");
     gradient.addColorStop(1, "#6a0d1b");
 
+    const center = size / 2;
+    const radius = center - 4;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(center, center, radius, 0, Math.PI * 2);
+    ctx.clip();
+
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, size, size);
 
     // Gold floral pattern
     ctx.strokeStyle = "rgba(216,176,104,.48)";
     ctx.lineWidth = 1;
+    const spacing = size * .22;
 
-    for (let y = 12; y < size; y += 25) {
-      for (let x = 12; x < size; x += 25) {
+    for (let row = 0; row < 4; row++) {
+      for (let column = 0; column < 4; column++) {
+        const x = center + (column - 1.5) * spacing;
+        const y = center + (row - 1.5) * spacing;
+
         for (let k = 0; k < 6; k++) {
           ctx.save();
           ctx.translate(x, y);
@@ -136,10 +147,11 @@
       }
     }
 
+    ctx.restore();
     ctx.strokeStyle = "rgba(246,224,163,.85)";
     ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+    ctx.arc(center, center, radius, 0, Math.PI * 2);
     ctx.stroke();
   }
 
@@ -186,9 +198,10 @@
 
     let drawing = false;
     let last = null;
+    let lastMidpoint = null;
     let lastCheck = 0;
 
-    function erase(from, to) {
+    function erase(points, finish) {
       const ctx = canvas.getContext("2d");
       const rect = canvas.getBoundingClientRect();
 
@@ -196,15 +209,47 @@
       const scaleY = canvas.height / rect.height;
 
       ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.lineWidth = 27 * Math.min(scaleX, scaleY);
 
-      ctx.beginPath();
-      ctx.moveTo(from.x * scaleX, from.y * scaleY);
-      ctx.lineTo(to.x * scaleX, to.y * scaleY);
-      ctx.stroke();
+      if (!points.length && finish) {
+        ctx.beginPath();
+        ctx.moveTo(lastMidpoint.x * scaleX, lastMidpoint.y * scaleY);
+        ctx.lineTo(last.x * scaleX, last.y * scaleY);
+        ctx.stroke();
+      } else if (!points.length) {
+        ctx.beginPath();
+        ctx.arc(last.x * scaleX, last.y * scaleY, ctx.lineWidth / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(lastMidpoint.x * scaleX, lastMidpoint.y * scaleY);
+
+        points.forEach((current) => {
+          const midpoint = {
+            x: (last.x + current.x) / 2,
+            y: (last.y + current.y) / 2
+          };
+
+          ctx.quadraticCurveTo(
+            last.x * scaleX,
+            last.y * scaleY,
+            midpoint.x * scaleX,
+            midpoint.y * scaleY
+          );
+          last = current;
+          lastMidpoint = midpoint;
+        });
+
+        if (finish) {
+          ctx.lineTo(last.x * scaleX, last.y * scaleY);
+        }
+
+        ctx.stroke();
+      }
 
       ctx.restore();
     }
@@ -241,7 +286,8 @@
       canvas.setPointerCapture(event.pointerId);
 
       last = point(event, canvas);
-      erase(last, last);
+      lastMidpoint = last;
+      erase([], false);
 
       event.preventDefault();
     });
@@ -249,10 +295,18 @@
     canvas.addEventListener("pointermove", (event) => {
       if (!drawing || revealed.has(canvas)) return;
 
+      const samples = typeof event.getCoalescedEvents === "function"
+        ? event.getCoalescedEvents()
+        : [event];
+      const points = samples.map((sample) => point(sample, canvas));
       const current = point(event, canvas);
+      const lastSample = points[points.length - 1];
 
-      erase(last, current);
-      last = current;
+      if (!lastSample || lastSample.x !== current.x || lastSample.y !== current.y) {
+        points.push(current);
+      }
+
+      erase(points, false);
 
       if (Date.now() - lastCheck > 350) {
         lastCheck = Date.now();
@@ -263,6 +317,7 @@
     function endStroke() {
       if (!drawing) return;
 
+      erase([], true);
       drawing = false;
       checkProgress();
     }
