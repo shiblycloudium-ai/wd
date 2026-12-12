@@ -62,13 +62,6 @@
 
   seal.addEventListener("click", openInvitation);
 
-  document.getElementById("toDate").addEventListener("click", () => {
-    document.getElementById("page3").scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start"
-    });
-  });
-
   document.getElementById("replay").addEventListener("click", () => {
     cardScene.classList.remove("on");
 
@@ -90,7 +83,6 @@
   const finale = document.getElementById("dateFinale");
   const countdown = document.getElementById("countdown");
   const skip = document.getElementById("skip");
-  const toLocation = document.getElementById("toLocation");
 
   function updateCountdown() {
     // No ceremony time is listed, so count down to midnight on the wedding day in Kolkata.
@@ -167,7 +159,6 @@
       updateCountdown();
       countdownInterval = countdownInterval || window.setInterval(updateCountdown, 1000);
       skip.hidden = true;
-      toLocation.hidden = false;
       petals();
     } else {
       const remaining = canvases.length - revealed.size;
@@ -284,15 +275,6 @@
 
   skip.addEventListener("click", () => {
     canvases.forEach(completeCircle);
-  });
-
-  // GO TO SEPARATE VENUE PAGE
-
-  toLocation.addEventListener("click", () => {
-    document.getElementById("locationPage").scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "center"
-    });
   });
 
   // REDRAW SCRATCH FOILS WHEN SCREEN SIZE CHANGES

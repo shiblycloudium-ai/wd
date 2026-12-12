@@ -535,8 +535,6 @@ body{
 .card{flex:none}
 
 .skip:focus-visible,
-.scroll-cue:focus-visible,
-.next-location:focus-visible,
 .replay:focus-visible,
 .save-date:focus-visible{
   outline:2px solid var(--crimson);
@@ -644,8 +642,7 @@ body{
   animation:rise .8s ease both;
 }
 
-.date-finale[hidden],
-.next-location[hidden]{display:none}
+.date-finale[hidden]{display:none}
 
 .countdown{
   margin:0 auto 22px;
@@ -734,34 +731,6 @@ body{
 }
 
 .skip[hidden]{display:none}
-
-.scroll-cue,
-.next-location{
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  margin:18px auto 0;
-  padding:8px;
-  background:none;
-  border:0;
-  color:var(--crimson);
-  cursor:pointer;
-}
-
-.scroll-cue svg,
-.next-location svg{
-  width:28px;
-  height:28px;
-  animation:scroll-bob 1.8s ease-in-out infinite;
-}
-
-.scroll-cue:hover svg,
-.next-location:hover svg{
-  animation-duration:.8s;
-}
-
-@keyframes scroll-bob{50%{transform:translateY(4px)}}
 
 /* VENUE PAGE */
 
