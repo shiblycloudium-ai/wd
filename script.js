@@ -69,7 +69,7 @@
       envScene.classList.remove("leave");
       env.classList.remove("open");
       hint.classList.remove("gone");
-    }, 600);
+    }, reducedMotion ? 0 : 1800);
   });
 
   // THREE INDEPENDENT DATE SCRATCH POPPERS

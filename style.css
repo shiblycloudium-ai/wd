@@ -259,6 +259,10 @@ body{
   z-index:0;
 }
 
+.env:not(.open) .flap{
+  transition:transform 1s cubic-bezier(.5,0,.2,1) 2.55s,z-index 0s 3.05s;
+}
+
 .seal{
   position:absolute;
   left:50%;
