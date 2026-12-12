@@ -12,56 +12,18 @@
     return Math.random() * (max - min) + min;
   }
 
-  function flyButterfly(butterfly, index) {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const fromLeft = index % 2 === 0;
-    const direction = fromLeft ? 1 : -1;
-    const startX = fromLeft ? -90 : width + 90;
-    const endX = fromLeft ? width + 90 : -90;
-    const baseY = randomBetween(height * .16, height * .82);
-    const scale = randomBetween(.42, .82);
-    const keyframes = [];
-
-    for (let point = 0; point <= 10; point++) {
-      const progress = point / 10;
-      const x = startX + (endX - startX) * progress;
-      const y = baseY + Math.sin(progress * Math.PI * randomBetween(2.2, 4.2)) * randomBetween(45, 130);
-      const drift = Math.cos(progress * Math.PI * 3) * randomBetween(8, 26);
-      const tilt = direction * randomBetween(-13, 13) + Math.sin(progress * Math.PI * 2) * 8;
-
-      keyframes.push({
-        transform: `translate3d(${x}px, ${y + drift}px, 0) scale(${scale}) rotate(${tilt}deg)`,
-        offset: progress
-      });
-    }
-
-    const flight = butterfly.animate(keyframes, {
-      duration: randomBetween(10500, 21000),
-      delay: randomBetween(-9000, 0),
-      easing: "linear",
-      iterations: 1,
-      fill: "both"
+  if (!reducedMotion) {
+    document.querySelectorAll(".firefly").forEach((firefly) => {
+      firefly.style.left = randomBetween(4, 96) + "%";
+      firefly.style.top = randomBetween(8, 92) + "%";
+      firefly.style.setProperty("--size", randomBetween(8, 16) + "px");
+      firefly.style.setProperty("--drift-x", randomBetween(-34, 34) + "px");
+      firefly.style.setProperty("--drift-y", randomBetween(-42, 42) + "px");
+      firefly.style.setProperty("--drift-duration", randomBetween(7, 15) + "s");
+      firefly.style.setProperty("--drift-delay", randomBetween(-12, 0) + "s");
+      firefly.style.setProperty("--glow-duration", randomBetween(2.8, 5.5) + "s");
+      firefly.style.setProperty("--glow-delay", randomBetween(-5, 0) + "s");
     });
-
-    flight.addEventListener("finish", () => flyButterfly(butterfly, index));
-
-    const flapDuration = randomBetween(240, 560);
-    const art = butterfly.querySelector("svg");
-    art.animate([
-      { transform: "scaleX(1) rotateY(0deg)" },
-      { transform: "scaleX(.28) rotateY(24deg)" },
-      { transform: "scaleX(.76) rotateY(-10deg)" },
-      { transform: "scaleX(1) rotateY(0deg)" }
-    ], {
-      duration: flapDuration,
-      easing: "ease-in-out",
-      iterations: Infinity
-    });
-  }
-
-  if (!reducedMotion && typeof Element.prototype.animate === "function") {
-    document.querySelectorAll(".butterfly").forEach(flyButterfly);
   }
 
   function petals() {

@@ -79,6 +79,8 @@ body{
   pointer-events:none;
 }
 
+#envScene.leave .firefly{animation-play-state:paused}
+
 .to{
   font-family:"Pinyon Script",cursive;
   font-size:clamp(26px,7vw,38px);
@@ -99,28 +101,34 @@ body{
   text-align:center;
 }
 
-.butterfly{
+.fireflies{
   position:absolute;
-  left:0;
-  top:0;
-  width:64px;
-  height:48px;
+  inset:0;
   z-index:6;
   pointer-events:none;
-  filter:drop-shadow(0 3px 3px rgba(74,12,25,.22));
-  will-change:transform;
+  overflow:hidden;
 }
 
-.butterfly svg{
-  display:block;
-  width:100%;
-  height:100%;
-  overflow:visible;
+.firefly{
+  position:absolute;
+  width:var(--size,12px);
+  height:var(--size,12px);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,250,224,.98) 0 10%,rgba(246,224,163,.9) 22%,rgba(216,176,104,.48) 45%,rgba(216,176,104,0) 74%);
+  opacity:.22;
+  filter:drop-shadow(0 0 5px rgba(246,224,163,.7));
+  animation:firefly-drift var(--drift-duration,10s) ease-in-out var(--drift-delay,0s) infinite alternate,
+    firefly-glow var(--glow-duration,3.8s) ease-in-out var(--glow-delay,0s) infinite;
+  will-change:transform,opacity;
 }
 
-.butterfly-art{
-  transform-box:fill-box;
-  transform-origin:center;
+@keyframes firefly-drift{
+  to{transform:translate3d(var(--drift-x,24px),var(--drift-y,-30px),0)}
+}
+
+@keyframes firefly-glow{
+  0%,100%{opacity:.16;filter:drop-shadow(0 0 2px rgba(246,224,163,.4))}
+  50%{opacity:.72;filter:drop-shadow(0 0 8px rgba(246,224,163,.9))}
 }
 
 .env{
@@ -832,5 +840,5 @@ body{
   *{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
   .petal{display:none}
-  .butterfly{display:none}
+  .fireflies{display:none}
 }
