@@ -541,14 +541,14 @@ body{
 .page3 .inner{padding:0 4px}
 
 .p3t{
-  font-family:"Cinzel",serif;
-  font-size:clamp(27px,8vw,36px);
-  font-weight:500;
-  line-height:1.35;
-  letter-spacing:.065em;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(32px,8.5vw,40px);
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:.035em;
   color:var(--crimson);
   width:min(88%,360px);
-  margin:8px auto 6px;
+  margin:8px auto 8px;
   text-align:center;
   text-wrap:balance;
   filter:none;
@@ -774,9 +774,10 @@ body{
 }
 
 .venue-panel h3{
-  font:400 30px/1.15 "Pinyon Script",cursive;
+  font:600 clamp(27px,7vw,32px)/1.15 "Cormorant Garamond",Georgia,serif;
   color:var(--crimson);
-  margin:14px 0 6px;
+  letter-spacing:.015em;
+  margin:12px 0 8px;
 }
 
 .venue-panel p{
